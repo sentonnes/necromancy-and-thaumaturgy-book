@@ -12,6 +12,7 @@ Everything needed to rebuild the prop book by Aldwyn Warfoot. Full project notes
 - `html_check.py`: browser test of the HTML (Playwright + Chrome).
 - `fonts/`: Almendra Regular and Bold (SIL Open Font License, see `fonts/LICENSE-Almendra.txt`).
 - `pdf/`: the delivered print files. `final` is for printing and tracing, `cover` is one sheet, `booklet` is ready to staple.
+- `archive/`: earlier templates, drafts and an aged-paper version, kept so nothing is lost. They use earlier wording. See `archive/README.md`.
 - `build.sh`: runs all of the above into `out/` (not committed).
 
 ## Rebuild
