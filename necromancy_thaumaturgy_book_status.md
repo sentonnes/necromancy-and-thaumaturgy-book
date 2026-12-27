@@ -6,17 +6,18 @@ Updated 27 Dec 2026. In-world book by **Aldwyn Warfoot**, found in the Osborne M
 - **Print book (12 A5 pages): done.** Text frozen, see Appendix A.
 - **Cover: done.** Front = title + one candle + author. Back = empty frame.
 - **Stapled-booklet PDF (4 sheets, double-sided): done.**
+- **Source files, fonts and PDFs: in the repo under `source/`.** A clean rebuild from a fresh copy gave a byte-identical HTML and pixel-identical PDFs.
 - **Interactive HTML book: done and pushed to GitHub.** Not yet embedded in Notion. Not tested inside Notion.
 - **Your job, not started by Claude:** trace the printed pages by hand and draw the illustrations.
 
 ## Where everything is
 - **HTML book:** GitHub repo https://github.com/sentonnes/necromancy-and-thaumaturgy-book, branch `main`, file `index.html` (first commit `315e87d`). It was renamed from "Necromancy and Thaumaturgy book.html" so GitHub Pages can serve it from the repo root. GitHub Pages is **not** enabled yet (see "Hosting and Notion").
-- **This file** is also in the repo, as `necromancy_thaumaturgy_book_status.md`. The copy in the Claude project is the master.
-- **PDFs** (delivered as files in the chat that built them; project docs can't hold binaries):
+- **This file** is in the repo as `necromancy_thaumaturgy_book_status.md`. The repo copy is the master; the Claude project holds a mirror.
+- **PDFs**, in [`source/pdf/`](source/pdf/):
   - `Necromancy and Thaumaturgy final.pdf`: 6 sheets, 2 pages per A4 landscape sheet, white, text only. For printing and tracing.
   - `Necromancy and Thaumaturgy cover.pdf`: 1 sheet, back cover left, front cover right.
   - `Necromancy and Thaumaturgy booklet.pdf`: 8 PDF pages = 4 sheets printed on both sides, ready to staple.
-- **Build scripts and working files** lived only in that chat's temporary workspace (kept up to about 30 days). See "Rebuild notes".
+- **Build scripts, text and fonts:** [`source/`](source/). See `source/README.md` and "Rebuild notes".
 - **Your own docs, not edited by Claude:** `claude/necromancy_thaumaturgy_draft.md` (may be older than Appendix A, check it) and `claude/necromancy_thaumaturgy_research.md`. The research doc's Cover section still lists the back-cover box "From the library of Osborne Manor", which you dropped.
 
 ## Page map (page numbers are printed on the pages)
@@ -85,19 +86,21 @@ Updated 27 Dec 2026. In-world book by **Aldwyn Warfoot**, found in the Osborne M
 - Glossary additions: devils, demons, Outer Planes and related terms, in alphabetical order.
 - Cover: one candle, back is an empty frame.
 - Print for tracing is white. The HTML is parchment and leather (open question above).
+- Feywild companion book: cut (27 Dec 2026). Its notes (`claude/feywild_book_plan.md`, `claude/feywild_research.md`) were left in the project, not deleted.
+- The repo is public and the author does not mind players finding it, so the full Lich note is kept below.
 
 ## Open items
-- **Lich row, page 11:** one open question on its wording. Details are in the project copy of this doc, not in this public repo.
+- **Lich row, page 11:** "Comes back if its hidden vessel survives" sits close to the campaign secret about souls held in objects. You kept it. Confirm it is intentional.
 - **Research doc:** update its Cover note if you want it to match (back-cover box dropped).
 - **Enable GitHub Pages, embed in Notion, test it there.**
 - **Decide the HTML look:** parchment and leather, or plain white.
-- **Source files:** the scripts and PDFs exist only in the old workspace. Either save them somewhere permanent (for example a `source/` folder in the repo) or rebuild from this doc.
-- **Feywild companion book:** planned, not started. See `claude/feywild_book_plan.md` and `claude/feywild_research.md` (cover note: one mushroom under the title; its "same library box" note is now moot for the back cover).
 
 ## Rebuild notes
-- **Scripts** (in the old workspace `/home/claude/sheet`): `prep.py` parses the pasted text into `final.md`, `p11.tsv`, `glossary.txt`; `final.py` is the print layout (`python3 final.py final.md --plain`); `cover.py`; `booklet.py` (PyMuPDF, clips each half 2 pt short of the centre line and redraws the divider); `booklet_check.py` (fold simulation and pixel compare); `make_html.py` with `book.css` and `book.js`; `html_check.py` (Playwright).
-- **Dependencies:** reportlab, pdfplumber, pymupdf, fonttools, Playwright with Chrome, Almendra fonts.
-- **If the text changes:** edit the three text files (or Appendix A), then rerun in order: print layout, booklet, HTML. The cover only changes if the title or author does. If the scripts are gone, give Claude this doc and Appendix A and ask for a rebuild.
+- **Everything is in [`source/`](source/):** `final.md`, `p11.tsv`, `glossary.txt` (the text); `final.py` (print layout); `cover.py`; `booklet.py` (PyMuPDF, clips each half 2 pt short of the centre line and redraws the divider); `booklet_check.py` (fold simulation and pixel compare); `make_html.py` with `book.css` and `book.js`; `html_check.py` (Playwright); `fonts/`; `pdf/`; `build.sh`.
+- **Rebuild:** `pip install reportlab pymupdf fonttools numpy`, then `source/build.sh` (add `--check` for the browser test, which needs `playwright` and Chrome). Output goes to `source/out/` (not committed). Copy `out/index.html` over the root `index.html` to update the published book.
+- **If the text changes:** edit the three text files in `source/`, rebuild, then replace the PDFs in `source/pdf/` and the root `index.html` with the new ones. The cover only changes if the title or author does.
+- **Verified:** a rebuild from a fresh copy of `source/` gave an HTML with the same md5 as the published `index.html`, and PDFs with zero pixel difference and identical text.
+- **The earlier parsing script** (`prep.py`, which split the pasted text into the three text files) was not kept. The three text files are the frozen result, and Appendix A has the same text.
 
 ---
 
